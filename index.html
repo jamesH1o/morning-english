@@ -15,13 +15,17 @@ select{font:inherit;width:100%;padding:12px 8px;background:#f0f5fb;border:1px so
 button:focus-visible,summary:focus-visible{outline:3px solid #5ca4de;outline-offset:2px}
 @media(max-width:440px){.hero{padding-right:4%;min-height:132px}.hero h2{font-size:clamp(16px,4.5vw,19px)}#count{font-size:13px}#courseTitle{letter-spacing:.7px}.hero::before{background-position:32% 24%}}
 @media(max-width:358px){header{gap:4px}#import{padding:0 10px}.hero h2{font-size:15px}}
-#videoBox{border-top:1px solid #dae6f1;margin-top:16px;padding-top:11px}#lessonLink{color:#104c87;display:flex;align-items:center;gap:8px;text-decoration:none;font-weight:650;min-height:46px;font-size:15px}#lessonLink[hidden]{display:none}#lessonLink svg{width:24px;height:24px;flex-shrink:0}#editVideo{font-size:14px;color:#235c91;flex-shrink:0}#sourceNote{display:block;font-size:13px;overflow-wrap:anywhere}#badURL{color:#9f322c}#address{height:90px}#sentence{overflow-wrap:anywhere}#backup{margin-top:10px;font-size:14px;color:#103969}#backup button,#localButtons a{width:100%;margin:6px 0}#localButtons a{display:block;text-align:center;background:#103969;color:white;border-radius:12px;padding:13px 4px;text-decoration:none}#diag{overflow-wrap:anywhere}#backup summary{text-align:center;padding:6px}</style>
+#videoBox{border-top:1px solid #dae6f1;margin-top:16px;padding-top:11px}#lessonLink{color:#104c87;display:flex;align-items:center;gap:8px;text-decoration:none;font-weight:650;min-height:46px;font-size:15px}#lessonLink[hidden]{display:none}#lessonLink svg{width:24px;height:24px;flex-shrink:0}#editVideo{font-size:14px;color:#235c91;flex-shrink:0}#sourceNote{display:block;font-size:13px;overflow-wrap:anywhere}#badURL{color:#9f322c}#address{height:90px}#sentence{overflow-wrap:anywhere}#backup{margin-top:10px;font-size:14px;color:#103969}#backup button,#localButtons a{width:100%;margin:6px 0}#localButtons a{display:block;text-align:center;background:#103969;color:white;border-radius:12px;padding:13px 4px;text-decoration:none}#diag{overflow-wrap:anywhere}#backup summary{text-align:center;padding:6px}#soundHelp{color:#285784;text-align:center;font-size:14px}#soundHelp summary{padding:9px 0 0;min-height:36px}#soundHelp[open]{background:#f0f6fc;border-radius:14px;padding:6px 12px;margin-top:10px}#voiceSelect{margin:9px 0;background:white;font-size:16px}#voiceState{margin:10px 0}#soundHelp section button:not(.dark){background:#dbeafa}</style>
 <main><header><section><svg style="width:34px;height:34px;color:#155993" viewBox="0 0 32 32" stroke-width="3"><path style="stroke-width:3.4" d="M3 14v5m6-10v15m7-20v24m7-18v12m6-8v4"/></svg><b>晨读</b></section><button class="clear" style="margin-left:auto" id="menu">我的课程</button><button id="import">＋ 导入</button></header>
 <div class="hero"><small id="courseTitle">MORNING ROUTINE</small><h2 id="topic"></h2><span id="count"></span></div>
 <nav><button>逐句跟读</button><button>脱稿问答</button><button>重点复习</button></nav>
 <article><div class="row"><small id="label"></small><button class="clear" id="review"><svg viewBox="0 0 24 24"><path d="M12 2l3 6.4 7 .9-5 5 1.2 7L12 18l-6.2 3.3 1.2-7-5-5 7-.9Z"/></svg><span id="star"></span></button></div><div id="bars"></div>
 <div id="phrase"><h1 lang="en" id="en"></h1><div id="sub"></div></div>
 <div id="tip"></div><section><button id="listen"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3ZM16 8q4 4 0 8M19 5q7 7 0 14"/></svg><span id="hear">听合成音</span></button><button id="speed">1.0× 语速</button><button id="hide">隐藏英文</button></section>
+<details id="soundHelp"><summary>合成音没声音？测试或换音色</summary>
+<div id="voiceInfo"></div><select id="voiceSelect" aria-label="英语音色"></select>
+<section><button id="toneTest">测试声音</button><button id="tryVoice" class="dark">试听本句</button></section>
+<p id="voiceState" role="status">请先关闭手机静音，调高媒体音量。也可以用下方「听教学原声」对照练习。</p></details>
 <div role="status" id="notice"></div>
 <section><button class="record" id="rec"><svg viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3m-4 0h8"/></svg><span id="mic">开始录音</span></button><button id="play" disabled>▷　回放</button></section><details id="backup"><summary>录音检查 · 导入我的录音</summary><div id="diag"></div><div id="localButtons" hidden><p>若 WorldWideWeb 运行在这部手机上，先点第一个地址。若打不开，再点第二个。不同地址的练习进度独立。</p></div><button id="memoPick">导入我的录音</button><input type="file" hidden id="memo" accept="audio/*,.m4a,.mp3,.wav,.aac,video/*,.mov,.mp4"><button id="moviePick">用相机录一段，回放声音</button><input type="file" hidden id="movie" accept="video/*" capture="user"><small>可从「语音备忘录」分享并储存到「文件」后导入。相机会拍摄画面。所选文件只在本页播放，替换本句录音，不上传，刷新后清除。</small></details><div id="videoBox"><div class="row"><a id="lessonLink" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="5" fill="#155a99" stroke="none"/><path d="M10 8L16 12L10 16Z" stroke="none" fill="white"/></svg><span id="lessonLabel">听教学原声</span></a><button class="clear" id="editVideo">换链接</button></div><small id="sourceNote"></small></div></article>
 <footer><button class="clear" id="prev">上一句</button><button class="dark" id="next">练好了，下一句</button></footer>
@@ -47,7 +51,7 @@ const $=id=>document.getElementById(id), click=(id,f)=>$(id).onclick=f, clean=i=
 let mode=0,queue=[],p=0,hidden=false,shown=false,recorder,clock,version=0,clips={},audio=new Audio(),tts=window.speechSynthesis
 function save(){try{localStorage.setItem(key,JSON.stringify(s))}catch{$('saveInfo').textContent='浏览器未允许保存，进度仅本次有效'}}
 const msg=t=>$('notice').textContent=t, id=()=>queue[p], clip=()=>key+'-'+Number(mode===1)+'-'+id(),day=()=>indices[id()],score=d=>s.done.filter(n=>indices[n]===d).length
-function stop(){version++;tts?.cancel();audio.pause();clearInterval(clock);if(recorder?.state==='recording')recorder.stop();recorder=null;$('rec').classList.remove('stop');$('mic').textContent='开始录音';$('play').textContent='▷　回放';$('hear').textContent=mode===1?'听问题':'听合成音'}
+function stop(){version++;endSpeech();audio.pause();clearInterval(clock);if(recorder?.state==='recording')recorder.stop();recorder=null;$('rec').classList.remove('stop');$('mic').textContent='开始录音';$('play').textContent='▷　回放';$('hear').textContent=mode===1?'听问题':'听合成音'}
 function start(m,i=0){
 if(m===2&&!s.stars.length){msg('先点句子右上角的星标，加入重点复习。');return}
 mode=m;queue=m===2?[...s.stars]:groups[indices[i]];p=m===2?0:queue.indexOf(i);render()}
@@ -74,21 +78,70 @@ click('hide',()=>{if(mode===1)shown=!shown;else hidden=!hidden;words()})
 click('speed',()=>{s.slow=!s.slow;save();words()})
 click('review',()=>{let i=id();s.stars=s.stars.includes(i)?s.stars.filter(n=>n!==i):s.stars.concat(i);save();star();msg(s.stars.includes(i)?'已加入重点复习。':'已取消收藏。')})
 document.querySelectorAll('nav button').forEach((b,m)=>b.onclick=()=>start(m,mode===2?s.i:(m===0&&indices[s.i]===day()?s.i:groups[day()][0])))
-click('listen',()=>{
-let busy=tts?.speaking;stop();if(busy){msg('已停止播放');return}
-if(!tts)return msg('当前浏览器不支持朗读，请用 Safari 或 Chrome。')
-let u=new SpeechSynthesisUtterance(mode===1?data[id()][3]:clean(id()).replace('6:30 a.m.','six thirty A M')),v=version
-u.lang='en-US';u.rate=s.slow?.75:1;let voices=tts.getVoices().filter(x=>/^en[-_]/i.test(x.lang)&&x.localService)
-let voice=voices.find(x=>x.name.includes('Samantha'))||voices.find(x=>x.lang==='en-US')||voices[0];if(voice)u.voice=voice
-$('hear').textContent='停止';msg('正在朗读…')
-u.onend=()=>{if(v===version){$('hear').textContent=mode===1?'听问题':'听合成音';msg('轮到你了，试着说一遍。')}}
-u.onerror=()=>{if(v===version){stop();msg('朗读失败，请检查设备的英语语音设置。')}};tts.speak(u)})
-tts?.getVoices()
+let spoken=null,speechTimer,voiceList=[],tone=new Audio(),playMode=false
+function session(type){
+ try{if(navigator.audioSession && navigator.audioSession.type!==type){navigator.audioSession.type=type;playMode=type==='playback'}}catch{}
+}
+function endSpeech(){
+ clearTimeout(speechTimer)
+ if(spoken){spoken=null;try{tts.cancel()}catch{}}
+ tone.pause()
+}
+function voices(){
+ const select=$('voiceSelect')
+ let previous=select.value
+ try{voiceList=(tts?.getVoices()||[]).filter(v=>/^en([-_]|$)/i.test(v.lang)&&v.localService!==false).sort((a,b)=>Number(/^en.US/i.test(b.lang))-Number(/^en.US/i.test(a.lang)))}catch{voiceList=[]}
+ select.innerHTML='<option value="">系统自动选择美式英语</option>'+voiceList.map((v,i)=>'<option value="'+(i+1)+'">'+escapeHTML(v.name+' · '+v.lang)+'</option>').join('')
+ if(previous&&voiceList[previous-1])select.value=previous
+ $('voiceInfo').textContent=(!tts?'当前浏览器没有语音合成接口。':voiceList.length?'检测到 '+voiceList.length+' 个本机英语音色。':'系统未列出本机英语音色，仍可试用默认朗读。')
+}
+function trouble(t){
+ stop();$('soundHelp').open=true;msg(t);$('voiceState').textContent=t
+}
+function speakLine(){
+ let busy=!!spoken;stop()
+ if(busy){msg('已停止播放');return}
+ if(!tts||!window.SpeechSynthesisUtterance)return trouble('无法使用系统语音，请点下方教学原声。')
+ const v=version
+ session('playback')
+ try{
+ if(tts.paused)tts.resume()
+ const u=new SpeechSynthesisUtterance(mode===1?data[id()][3]:clean(id()).replace('6:30 a.m.','six thirty A M'))
+ let voice=voiceList[Number($('voiceSelect').value)-1]
+ u.lang=voice?.lang||'en-US';if(voice)u.voice=voice
+ u.volume=1;u.rate=s.slow?0.75:1;u.pitch=1;spoken=u
+ $('hear').textContent='停止';msg('准备朗读…')
+ const active=()=>v===version&&spoken===u
+ u.onstart=()=>{if(!active())return;clearTimeout(speechTimer);msg('正在朗读…');$('voiceState').textContent='朗读已启动。听不到时，请点「测试声音」或换音色。';speechTimer=setTimeout(()=>{if(active())trouble('朗读超时，请换音色后再试。')},Math.max(20000,u.text.length*170))}
+ u.onend=()=>{if(!active())return;clearTimeout(speechTimer);spoken=null;$('hear').textContent=mode===1?'听问题':'听合成音';msg('轮到你了，试着说一遍。')}
+ u.onerror=e=>{if(active())trouble('系统朗读失败（'+(e.error||'未知原因')+'），请换音色再试。')}
+ speechTimer=setTimeout(()=>{if(active())trouble('未检测到朗读启动，请换音色或听教学原声。')},5000)
+ tts.speak(u)
+ }catch{trouble('无法启动朗读，请检查英语语音设置。')}
+}
+click('listen',speakLine)
+click('tryVoice',()=>{stop();speakLine()})
+$('voiceSelect').onchange=()=>{stop();$('voiceState').textContent='已切换，请点「试听本句」。'}
+click('toneTest',async()=>{
+ stop();session('playback')
+ let v=version
+ try{
+ if(!tone.src){
+ const hz=22050,n=hz,buf=new ArrayBuffer(44+n*2),d=new DataView(buf)
+ function put(pos,txt){for(let j=0;j<txt.length;j++)d.setUint8(pos+j,txt.charCodeAt(j))}
+ put(0,'RIFF');d.setUint32(4,36+n*2,true);put(8,'WAVEfmt ');d.setUint32(16,16,true);d.setUint16(20,1,true);d.setUint16(22,1,true);d.setUint32(24,hz,true);d.setUint32(28,hz*2,true);d.setUint16(32,2,true);d.setUint16(34,16,true);put(36,'data');d.setUint32(40,n*2,true)
+ for(let i=0;i<n;i++){let t=i/hz,a=t%0.5;d.setInt16(44+2*i,7500*Math.sin(2*Math.PI*(t<0.5?523:659)*a)*Math.min(1,50*a)*Math.max(0,1-2.3*a),true)}
+ tone.src=URL.createObjectURL(new Blob([buf],{type:'audio/wav'}))
+ }
+ tone.currentTime=0;await tone.play()
+ if(v===version)$('voiceState').textContent='听到两声提示音？请换个英语音色再试听。没听到？检查媒体音量和蓝牙输出。'
+ }catch{if(v===version)$('voiceState').textContent='测试音播放失败，请用 Safari 直接打开网页。'}
+})
 click('rec',async()=>{
 if(recorder){stop();msg('正在准备回放…');return}
 stop();let v=version,k=clip(),stream
 if(diagnosis)return explain(diagnosis)
-try{msg('请允许使用麦克风');stream=await navigator.mediaDevices.getUserMedia({audio:true})
+try{if(playMode)session('auto');msg('请允许使用麦克风');stream=await navigator.mediaDevices.getUserMedia({audio:true})
 let release=()=>stream.getTracks().forEach(t=>t.stop())
 if(v!==version){release();return}
 let r=new MediaRecorder(stream),parts=[],begin=Date.now();recorder=r
@@ -99,7 +152,7 @@ r.onerror=()=>{release();stop();msg('录音中断，请重试。')}
 r.start();$('rec').classList.add('stop');$('mic').textContent='停止录音';msg('录音中 · 最长 60 秒')
 clock=setInterval(()=>{let t=Math.floor((Date.now()-begin)/1000);msg('录音中 · '+t+' / 60 秒');if(t>=60)stop()},500)
 }catch(e){stream?.getTracks().forEach(t=>t.stop());stop();explain(({NotAllowedError:'请检查 iPhone 和当前网站的麦克风权限。',NotFoundError:'没有找到可用的麦克风。',NotReadableError:'无法读取麦克风，请结束通话或其他录音后重试。',NotSupportedError:'不支持当前录音格式。'})[e.name]||'录音失败：'+e.name)}})
-click('play',async()=>{let busy=!audio.paused;stop();if(busy){msg('已停止回放');return}audio.src=clips[clip()];$('play').textContent='停止回放';msg('正在回放…');audio.onended=()=>{stop();msg('再听一遍，比较一下节奏。')};try{await audio.play()}catch{stop();explain('无法播放，请尝试 M4A、MP3 或 WAV 录音。')}})
+click('play',async()=>{let busy=!audio.paused;stop();if(busy){msg('已停止回放');return}session('playback');audio.src=clips[clip()];$('play').textContent='停止回放';msg('正在回放…');audio.onended=()=>{stop();msg('再听一遍，比较一下节奏。')};try{await audio.play()}catch{stop();explain('无法播放，请尝试 M4A、MP3 或 WAV 录音。')}})
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()})
 function modal(title,html){stop();$('title').textContent=title;$('body').innerHTML=html;if(!$('modal').open)$('modal').showModal();$('modal').scrollTop=0}
 click('closeBtn',()=>$('modal').close())
@@ -234,6 +287,9 @@ render();modal('本轮练习完成','<p>本轮'+['跟读','问答','复习'][mod
 click('go',()=>{$('modal').close();if(!mode)start(1,groups[d][0]);else start(0,mode===2?s.i:d<topics.length-1?groups[d+1][0]:0)})
 click('again',()=>{$('modal').close();if(mode===2&&!s.stars.length)start(0,s.i);else start(mode,groups[d][0])})
 click('coach',()=>{$('modal').close();coach()})})
+voices()
+tts?.addEventListener?.('voiceschanged',voices)
+$('soundHelp').ontoggle=()=>{if($('soundHelp').open)voices()}
 selectBook(active)
 const insecure=window.isSecureContext===false
 const diagnosis=insecure?'当前地址不安全，网页无法申请麦克风。':!navigator.mediaDevices?.getUserMedia?'当前页面没有麦克风接口。':!window.MediaRecorder?'当前浏览器没有录音接口。':''
